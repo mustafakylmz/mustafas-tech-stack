@@ -7,6 +7,7 @@ Yeni projeye başlarken kullandığım kişisel teknoloji kütüphanesi. Buradak
 | Katman | Seçim |
 |---|---|
 | Dil | TypeScript (strict), ES Modules |
+| **TypeScript derleyicisi** | **Rust ile yazılmış `tsc-rs` (TypeScript 7)** |
 | Çalışma ortamı | Node.js 22 |
 | Monorepo | pnpm workspaces + Turborepo |
 | Web | Next.js 16 + React 19 |
@@ -18,7 +19,13 @@ Yeni projeye başlarken kullandığım kişisel teknoloji kütüphanesi. Buradak
 | Test | `node:test` + Playwright |
 | Yayın | Docker + Dokploy (Traefik) |
 
+## Öne çıkan: Rust ile yazılmış TypeScript derleyicisi
+
+Yeni projelerde resmi `typescript` paketi yerine [tsc-rs](https://github.com/pingdotgg/ts-rust) kullanıyorum. Kurulum, gereken yamalar ve riskler: **[TypeScript: Rust derleyicisi](stack/00-typescript-rust.md)**
+
 ## Kütüphane
+
+0. [**TypeScript: Rust derleyicisi (tsc-rs)**](stack/00-typescript-rust.md)
 
 1. [Temel: dil, monorepo, araçlar](stack/01-temel.md)
 2. [Arayüz](stack/02-arayuz.md)
@@ -31,7 +38,7 @@ Yeni projeye başlarken kullandığım kişisel teknoloji kütüphanesi. Buradak
 ## Yeni projede başlangıç sırası
 
 1. pnpm workspace ve Turborepo'yu kur: `apps/*`, `packages/*`.
-2. Ortak `tsconfig` paketini `strict` açık olarak oluştur.
+2. `typescript` yerine [tsc-rs](stack/00-typescript-rust.md) kur ve ortak `tsconfig` paketini `strict` açık olarak oluştur.
 3. `packages/shared` içine tipleri ve Zod şemalarını koy.
 4. `packages/database` içinde Prisma şemasını ve migration'ları tut.
 5. API'yi Fastify ile kur; `/health` ve `/ready` uçlarını baştan ekle.
