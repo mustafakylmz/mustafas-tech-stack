@@ -1,0 +1,10 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1,5 +1,5 @@
+ {
+     "name": "@tsc-rs/typescript",
+-    "version": "0.9.1",
++    "version": "7.2.0",
+     "license": "MIT AND Apache-2.0",
+     "author": "Theo Browne",

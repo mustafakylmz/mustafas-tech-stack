@@ -1,12 +1,14 @@
 # Test ve geliştirme süreci
 
+[English](../../stack/06-testing-workflow.md)
+
 ## Test
 
-| Araç | Ne için |
-|---|---|
-| `node:test` + `node:assert/strict` | Birim ve entegrasyon testleri (tsx ile) |
-| Playwright 1.66 | Uçtan uca testler ve ürün ekran görüntüleri |
-| Duman testi betiği | Çalışan yığını uçtan uca yoklar |
+| Araç | Sürüm | Ne için |
+|---|---|---|
+| `node:test` + `node:assert/strict` | Node 26 | Birim ve entegrasyon testleri (tsx ile) |
+| Playwright | 1.66.1 | Uçtan uca testler ve ürün ekran görüntüleri |
+| Duman testi betiği | | Çalışan yığını uçtan uca yoklar |
 
 ## CI kapıları
 

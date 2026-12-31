@@ -1,55 +1,61 @@
 # Mustafa's Tech Stack
 
-Yeni projeye başlarken kullandığım kişisel teknoloji kütüphanesi. Buradaki seçimler gerçek bir çok kiracılı (multi-tenant) SaaS platformunda kullanılıyor.
+**English** · [Türkçe](tr/README.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Español](i18n/README.es.md) · [Italiano](i18n/README.it.md) · [Nederlands](i18n/README.nl.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md)
 
-## Varsayılan seçimlerim
+My personal technology library for starting new projects. The choices come from a real multi-tenant SaaS platform, pinned here to the latest versions.
 
-| Katman | Seçim |
+## Default choices
+
+| Layer | Choice |
 |---|---|
-| Dil | TypeScript (strict), ES Modules |
-| **TypeScript derleyicisi** | **Rust ile yazılmış `tsc-rs` (TypeScript 7)** |
-| Çalışma ortamı | Node.js 22 |
-| Monorepo | pnpm workspaces + Turborepo |
+| Language | TypeScript (strict), ES Modules |
+| **TypeScript compiler** | **`tsc-rs` 0.9.1, written in Rust (TypeScript 7.2)** |
+| Runtime | Node.js 26 LTS |
+| Monorepo | pnpm 12 workspaces + Turborepo 2 |
 | Web | Next.js 16 + React 19 |
-| Stil | Tailwind CSS 4 |
+| Styling | Tailwind CSS 4 |
 | API | Fastify 5 + Zod 4 |
-| Veritabanı | PostgreSQL 16 + Prisma 7 |
-| Önbellek ve kuyruk | Redis 7 + BullMQ |
-| Gerçek zamanlı | Socket.IO |
-| Test | `node:test` + Playwright |
-| Yayın | Docker + Dokploy (Traefik) |
+| Database | PostgreSQL 19 + Prisma 8 |
+| Cache and queues | Redis 8 + BullMQ 6 |
+| Realtime | Socket.IO 4 |
+| Testing | `node:test` + Playwright |
+| Deployment | Docker + Dokploy (Traefik 3) |
 
-## Öne çıkan: Rust ile yazılmış TypeScript derleyicisi
+## Highlight: a TypeScript compiler written in Rust
 
-Yeni projelerde resmi `typescript` paketi yerine [tsc-rs](https://github.com/pingdotgg/ts-rust) kullanıyorum. Kurulum, gereken yamalar ve riskler: **[TypeScript: Rust derleyicisi](stack/00-typescript-rust.md)**
+New projects use [tsc-rs](https://github.com/pingdotgg/ts-rust) instead of the official `typescript` package. Setup, required fixes and risks: **[TypeScript: the Rust compiler](stack/00-typescript-rust.md)**. Ready-to-copy files are in [templates/](templates).
 
-## Kütüphane
+## Library
 
-0. [**TypeScript: Rust derleyicisi (tsc-rs)**](stack/00-typescript-rust.md)
+0. [**TypeScript: the Rust compiler (tsc-rs)**](stack/00-typescript-rust.md)
+1. [Foundation: runtime, monorepo, tooling](stack/01-foundation.md)
+2. [Frontend](stack/02-frontend.md)
+3. [Backend and data](stack/03-backend-data.md)
+4. [Integrations](stack/04-integrations.md)
+5. [Infrastructure and deployment](stack/05-infrastructure.md)
+6. [Testing and workflow](stack/06-testing-workflow.md)
+7. [Architecture patterns](stack/07-architecture.md)
 
-1. [Temel: dil, monorepo, araçlar](stack/01-temel.md)
-2. [Arayüz](stack/02-arayuz.md)
-3. [Backend ve veri](stack/03-backend-veri.md)
-4. [Entegrasyonlar](stack/04-entegrasyonlar.md)
-5. [Altyapı ve yayın](stack/05-altyapi.md)
-6. [Test ve geliştirme süreci](stack/06-test-ve-surec.md)
-7. [Mimari desenler](stack/07-mimari-desenler.md)
+## Starting a new project
 
-## Yeni projede başlangıç sırası
+1. Install Node.js 26 and pnpm 12.
+2. Set up a pnpm workspace with Turborepo: `apps/*`, `packages/*`.
+3. Copy [templates/](templates) to the repository root and install `tsc-rs`.
+4. Create a shared `tsconfig` package with `strict` enabled.
+5. Put types and Zod schemas in `packages/shared`.
+6. Keep the database schema and migrations in `packages/database`.
+7. Build the API with Fastify; add `/health` and `/ready` from day one.
+8. Build the UI with Next.js and Tailwind.
+9. Run PostgreSQL and Redis with Docker Compose.
+10. Write `.env.example`; never commit the real `.env`.
+11. Add build, test and smoke-test steps to CI.
+12. Record architecture decisions as ADRs from the start.
 
-1. pnpm workspace ve Turborepo'yu kur: `apps/*`, `packages/*`.
-2. `typescript` yerine [tsc-rs](stack/00-typescript-rust.md) kur ve ortak `tsconfig` paketini `strict` açık olarak oluştur.
-3. `packages/shared` içine tipleri ve Zod şemalarını koy.
-4. `packages/database` içinde Prisma şemasını ve migration'ları tut.
-5. API'yi Fastify ile kur; `/health` ve `/ready` uçlarını baştan ekle.
-6. Arayüzü Next.js + Tailwind ile kur.
-7. Docker Compose ile PostgreSQL ve Redis'i ayağa kaldır.
-8. `.env.example` dosyasını yaz; gerçek `.env` hiçbir zaman depoya girmesin.
-9. CI'da derleme, test ve duman testi adımlarını kur.
-10. Mimari kararları ilk günden ADR olarak yaz.
+## About the versions
 
-## Kütüphaneyi güncelleme
+Versions are the latest releases as of **31 December 2026**.
 
-Yeni bir teknoloji eklerken [SABLON.md](SABLON.md) biçimini kullan.
+- **Re-tested on the latest versions:** the TypeScript setup (Node 26.15.1, pnpm 12.31.0, tsc-rs, Next.js 16, ESLint 10) on an empty project.
+- **Not re-tested:** everything else. The source platform runs slightly older releases (Node 22, pnpm 9, PostgreSQL 16, Redis 7, Prisma 7).
 
-> Sürümler Aralık 2026 itibarıyladır. Yeni projede güncel kararlı sürümü kontrol et.
+Add new entries with [TEMPLATE.md](TEMPLATE.md).

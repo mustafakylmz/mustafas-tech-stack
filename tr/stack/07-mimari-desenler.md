@@ -1,9 +1,11 @@
 # Mimari desenler
 
+[English](../../stack/07-architecture.md)
+
 | Desen | Özet |
 |---|---|
 | Monorepo, dikey servisler | Çekirdek API ortak; iş alanları ayrı servis ve ayrı Docker imajı |
-| Database-per-tenant | Ana veritabanında kayıtlar, her kiracıya ayrı veritabanı; LRU bağlantı havuzu |
+| Database-per-tenant | Kayıtlar ana veritabanında, her kiracıya ayrı veritabanı; LRU bağlantı havuzu |
 | Kiracı başına şifreleme anahtarı | Ana anahtar + kiracı veri anahtarı (zarf şifreleme) |
 | Sunucuda yetki zorlaması | Arayüzde gizlemek yetmez; her uç kendi yetkisini denetler |
 | Idempotency | Sipariş ve ödemede çift işlem koruması |

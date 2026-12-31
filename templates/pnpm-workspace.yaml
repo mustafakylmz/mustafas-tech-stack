@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  "@tsc-rs/typescript": true
+  sharp: true
+  unrs-resolver: true
+
+patchedDependencies:
+  "@tsc-rs/typescript@0.9.1": "patches/@tsc-rs__typescript@0.9.1.patch"

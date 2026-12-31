@@ -1,12 +1,14 @@
-# TypeScript: Rust derleyicisi (tsc-rs)
+# TypeScript: the Rust compiler (tsc-rs)
 
-> **Yeni projede ilk kural:** resmi `typescript` paketi yerine Rust ile yazılmış derleyiciyi kur.
+[Türkçe](../tr/stack/00-typescript-rust.md)
 
-[tsc-rs](https://github.com/pingdotgg/ts-rust), TypeScript 7 derleyicisinin Rust portudur (Microsoft'un kendi TypeScript 7'si Go ile yazılıyor). `@tsc-rs/typescript` paketi `typescript` paketinin yerine doğrudan geçer: `tsc` komutu aynı kalır.
+> **First rule for a new project:** install the compiler written in Rust instead of the official `typescript` package.
 
-## Kurulum
+[tsc-rs](https://github.com/pingdotgg/ts-rust) is a Rust port of the TypeScript 7 compiler (Microsoft writes its own TypeScript 7 in Go). `@tsc-rs/typescript` is a drop-in replacement for the `typescript` package: the `tsc` command stays the same.
 
-`typescript` adıyla takma ad olarak, sürümü sabitleyerek. Monorepo'da her pakette aynı satır:
+## Setup
+
+Install it under the name `typescript`, with a pinned version. Use the same line in every package of a monorepo:
 
 ```json
 {
@@ -16,64 +18,64 @@
 }
 ```
 
-Kod ve betiklerde hiçbir şey değişmez:
+Scripts do not change:
 
 ```json
 { "scripts": { "build": "tsc --build" } }
 ```
 
-## Gereken uyarlamalar
+`tsc -v` prints `Version 7.2.0-dev.20261208.1`.
 
-### 1. Sürüm yaması (Next.js için)
+## Required fixes
 
-Paket sürümü `0.9.1` göründüğü için Next.js sürümü yanlış okuyup TypeScript 7'de kaldırılmış `moduleResolution: node10` ayarını yazıyordu. Çözüm, paketin sürümünü `7.2.0` gösteren bir pnpm yaması:
+Copy [templates/](../templates) to the repository root; it covers the first three.
 
-```bash
-pnpm patch @tsc-rs/typescript@0.9.1
-# açılan klasörde package.json içinde "version": "7.2.0" yap
-pnpm patch-commit <açılan-klasör>
+### 1. Allow the install script (pnpm 12)
+
+pnpm blocks it by default and fails with `ERR_PNPM_IGNORED_BUILDS`. In `pnpm-workspace.yaml`:
+
+```yaml
+allowBuilds:
+  "@tsc-rs/typescript": true
 ```
 
-### 2. Next.js 16
+### 2. Version patch (Next.js)
 
-Next.js 15, TypeScript 7 ile `paths` eşlemelerini okuyamıyordu. Next.js 16 kullan.
+The package reports version `0.9.1`, so Next.js 16 writes `moduleResolution: node`, which TypeScript 7 removed, and `next build` fails with `TS5108`. A pnpm patch makes the package report `7.2.0`:
 
-### 3. `types` alanını açıkça yaz
+```yaml
+patchedDependencies:
+  "@tsc-rs/typescript@0.9.1": "patches/@tsc-rs__typescript@0.9.1.patch"
+```
+
+The patch file is in [templates/patches](../templates/patches). Keep it hand-written: `pnpm patch-commit` fails here because the patch changes the version number itself (`ERR_PNPM_PATCH_VERSION_NOT_FOUND`).
+
+### 3. Give lint tools TypeScript 6
+
+`typescript-eslint` does not support TypeScript 7 yet. [templates/.pnpmfile.cjs](../templates/.pnpmfile.cjs) hands TypeScript 6 to the lint tools only; builds and type checks stay on tsc-rs.
+
+### 4. Declare `types`
 
 ```json
 { "compilerOptions": { "types": ["node"] } }
 ```
 
-### 4. Lint araçlarına eski TypeScript ver
+### 5. Use Next.js 16
 
-`typescript-eslint` henüz TypeScript 7'yi desteklemiyor. Derleme ve tip denetimi tsc-rs'te kalır, yalnız lint araçları 5.9 kullanır. Kök dizine `.pnpmfile.cjs`:
+Next.js 15 could not read `paths` mappings with TypeScript 7. Next.js 16 removed `next lint`, so the lint script is `eslint .`.
 
-```js
-const LINT_TYPESCRIPT = "5.9.3";
+## What was verified
 
-function readPackage(pkg) {
-  const isLintTool =
-    pkg.name === "typescript-eslint" ||
-    pkg.name.startsWith("@typescript-eslint/") ||
-    pkg.name === "ts-api-utils";
-  if (!isLintTool || !pkg.peerDependencies?.typescript) return pkg;
-  const { typescript: _peer, ...peerDependencies } = pkg.peerDependencies;
-  return { ...pkg, peerDependencies, dependencies: { ...pkg.dependencies, typescript: LINT_TYPESCRIPT } };
-}
+On an empty project with Node 26.15.1 and pnpm 12.31.0: `tsc` build, `next build` (Turbopack) with a `paths` alias, and ESLint 10. pnpm warns about two peer dependencies (`eslint`, `typescript`); the build and lint still pass.
 
-module.exports = { hooks: { readPackage } };
-```
+On the source platform (Node 22, TypeScript 5.9 as the baseline):
 
-Next.js 16 `next lint` komutunu kaldırdığı için lint betiği `eslint src` olur.
+- 655 server and package output files were **byte-for-byte identical** to TypeScript 5.9 output.
+- All 3,700 tests and the smoke test passed.
+- Seven production Docker images built and started.
 
-## Gerçek projede doğrulananlar
+## Risks
 
-- 655 sunucu ve paket çıktı dosyası TypeScript 5.9 çıktısıyla **bayt bayt aynı**.
-- 3.700 testin tamamı ve duman testi geçti.
-- Yedi üretim Docker imajı derlendi ve ayağa kalktı.
-
-## Riskler
-
-- Yeni bir port. Sürümü sabit tut; yükseltirken derleme çıktısını karşılaştır ve testleri yeniden koş.
-- Geri dönüş kolaydır: takma adı kaldırıp resmi `typescript` paketine dön.
-- `typescript-eslint` TypeScript 7 desteği getirince `.pnpmfile.cjs` silinir.
+- It is a young port. Pin the version; when upgrading, compare the build output and rerun the tests.
+- Rolling back is easy: drop the alias and return to the official `typescript` package.
+- Delete `.pnpmfile.cjs` once `typescript-eslint` supports TypeScript 7.
