@@ -25,7 +25,7 @@
 
 | Teknoloji | Sürüm | Ne için |
 |---|---|---|
-| PostgreSQL | 19.0 | Ana veritabanı ve kiracı veritabanları |
+| PostgreSQL | 19.0 | Uygulama verisi (SaaS'ta ana ve kiracı veritabanları) |
 | Prisma | 8.0.1 | ORM ve migration |
 | pg | 8.23.1 | Gereken yerde ham SQL |
 | Redis | 8.12.2 | Önbellek, sayaç, kuyruk |

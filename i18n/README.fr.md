@@ -16,3 +16,5 @@ Ma bibliothèque technologique personnelle pour démarrer de nouveaux projets. L
 | Déploiement | Docker + Dokploy (Traefik 3) |
 
 Seule la configuration TypeScript a été retestée avec les dernières versions. Les détails sont en anglais : [bibliothèque complète](../README.md) · [installer le compilateur Rust](../stack/00-typescript-rust.md)
+
+Deux options d'architecture (multi-locataire ou projet unique) : [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)

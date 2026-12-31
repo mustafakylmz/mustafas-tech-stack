@@ -16,3 +16,5 @@
 | Развёртывание | Docker + Dokploy (Traefik 3) |
 
 На новых версиях повторно проверена только настройка TypeScript. Подробности на английском: [вся библиотека](../README.md) · [установка компилятора на Rust](../stack/00-typescript-rust.md)
+
+Два варианта архитектуры (мультитенантный или один проект): [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)

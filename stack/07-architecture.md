@@ -13,6 +13,8 @@
 | Pagination contract | List endpoints are bounded and return the same shape |
 | Block-based theme engine | Drag-and-drop page builder, theme import and export as ZIP |
 
+These patterns belong to the [multi-tenant option](../architecture/multi-tenant.md) where they mention tenants; see also the [single-project option](../architecture/single-project.md).
+
 ## Which one when?
 
 - A small single-customer project needs neither a database per tenant nor separate services: start with one API and one database.

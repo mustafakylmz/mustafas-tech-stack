@@ -16,3 +16,5 @@ Mijn persoonlijke technologiebibliotheek voor nieuwe projecten. De keuzes komen 
 | Uitrol | Docker + Dokploy (Traefik 3) |
 
 Alleen de TypeScript-installatie is opnieuw getest met de nieuwste versies. De details staan in het Engels: [volledige bibliotheek](../README.md) · [de Rust-compiler installeren](../stack/00-typescript-rust.md)
+
+Twee architectuuropties (multi-tenant of enkel project): [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)

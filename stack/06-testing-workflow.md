@@ -12,7 +12,7 @@
 
 ## CI gates
 
-Build, schema versus migration drift, tests, tenant-scope audit, authorization audit, hard-coded URL scan, smoke test.
+Build, schema versus migration drift, tests, tenant-scope audit (SaaS only), authorization audit, hard-coded URL scan, smoke test.
 
 ## Workflow
 

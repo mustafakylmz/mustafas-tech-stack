@@ -4,6 +4,19 @@
 
 Yeni projeye başlarken kullandığım kişisel teknoloji kütüphanesi. Seçimler gerçek bir çok kiracılı (multi-tenant) SaaS platformundan geliyor, sürümler en güncel hâline getirildi.
 
+## İki mimari seçeneği
+
+| Seçenek | Ne zaman |
+|---|---|
+| [1. Tenant tabanlı SaaS](architecture/multi-tenant.md) | Birçok müşteri işletmesi, ayrı veri |
+| [2. Tek proje](architecture/tek-proje.md) | Tek kurum ya da ürün, tenant yok |
+
+**Yapay zeka ajanı mı kullanıyorsun?** Şu istemi ver. Hiçbir şey yapmadan önce hangi seçeneği istediğini sorar:
+
+```text
+https://github.com/mustafakylmz/mustafas-tech-stack reposundaki AGENTS.md dosyasını oku ve bununla yeni bir proje başlat.
+```
+
 ## Varsayılan seçimlerim
 
 | Katman | Seçim |
@@ -37,6 +50,8 @@ Yeni projelerde resmi `typescript` paketi yerine [tsc-rs](https://github.com/pin
 7. [Mimari desenler](stack/07-mimari-desenler.md)
 
 ## Yeni projede başlangıç sırası
+
+Önce yukarıdan bir seçenek belirle; klasör yapısını ve veri modelini o belirler.
 
 1. Node.js 26 ve pnpm 12'yi kur.
 2. pnpm workspace ve Turborepo'yu kur: `apps/*`, `packages/*`.

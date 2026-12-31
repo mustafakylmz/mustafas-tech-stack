@@ -25,7 +25,7 @@
 
 | Technology | Version | Used for |
 |---|---|---|
-| PostgreSQL | 19.0 | Main and tenant databases |
+| PostgreSQL | 19.0 | Application data (main and per-tenant databases in SaaS) |
 | Prisma | 8.0.1 | ORM and migrations |
 | pg | 8.23.1 | Raw SQL where needed |
 | Redis | 8.12.2 | Cache, counters, queues |

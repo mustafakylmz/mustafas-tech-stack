@@ -4,6 +4,19 @@
 
 My personal technology library for starting new projects. The choices come from a real multi-tenant SaaS platform, pinned here to the latest versions.
 
+## Two architecture options
+
+| Option | When |
+|---|---|
+| [1. Multi-tenant SaaS](architecture/multi-tenant.md) | Many customer businesses, isolated data |
+| [2. Single project](architecture/single-project.md) | One organization or product, no tenants |
+
+**Using an AI agent?** Give it this prompt. It will ask which option you want before doing anything:
+
+```text
+Read AGENTS.md in https://github.com/mustafakylmz/mustafas-tech-stack and start a new project with it.
+```
+
 ## Default choices
 
 | Layer | Choice |
@@ -37,6 +50,8 @@ New projects use [tsc-rs](https://github.com/pingdotgg/ts-rust) instead of the o
 7. [Architecture patterns](stack/07-architecture.md)
 
 ## Starting a new project
+
+First pick an option above; it decides the folder layout and data model.
 
 1. Install Node.js 26 and pnpm 12.
 2. Set up a pnpm workspace with Turborepo: `apps/*`, `packages/*`.

@@ -13,6 +13,8 @@
 | Sayfalama sözleşmesi | Liste uçları sınırlıdır ve aynı biçimi döner |
 | Blok tabanlı tema motoru | Sürükle bırak sayfa kurucu, ZIP ile tema içe ve dışa aktarma |
 
+Kiracıdan söz eden desenler [tenant tabanlı seçeneğe](../architecture/multi-tenant.md) aittir; [tek proje seçeneğine](../architecture/tek-proje.md) de bak.
+
 ## Ne zaman hangisi?
 
 - Tek müşterili küçük projede database-per-tenant ve ayrı servisler gereksizdir; tek API ve tek veritabanı ile başla.

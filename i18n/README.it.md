@@ -16,3 +16,5 @@ La mia libreria tecnologica personale per avviare nuovi progetti. Le scelte veng
 | Distribuzione | Docker + Dokploy (Traefik 3) |
 
 Solo la configurazione TypeScript è stata riprovata con le ultime versioni. I dettagli sono in inglese: [libreria completa](../README.md) · [installare il compilatore Rust](../stack/00-typescript-rust.md)
+
+Due opzioni di architettura (multi-tenant o progetto singolo): [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)

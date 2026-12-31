@@ -12,7 +12,7 @@
 
 ## CI kapıları
 
-Derleme, şema ile migration farkı, testler, kiracı kapsamı denetimi, yetkilendirme denetimi, sabit adres taraması, duman testi.
+Derleme, şema ile migration farkı, testler, kiracı kapsamı denetimi (yalnız SaaS), yetkilendirme denetimi, sabit adres taraması, duman testi.
 
 ## Süreç
 

@@ -16,3 +16,5 @@ Mi biblioteca personal de tecnologías para empezar proyectos nuevos. Las elecci
 | Despliegue | Docker + Dokploy (Traefik 3) |
 
 Solo la configuración de TypeScript se volvió a probar con las últimas versiones. Los detalles están en inglés: [biblioteca completa](../README.md) · [instalar el compilador en Rust](../stack/00-typescript-rust.md)
+
+Dos opciones de arquitectura (multiinquilino o proyecto único): [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)

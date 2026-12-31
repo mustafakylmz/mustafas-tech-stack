@@ -19,4 +19,6 @@
 
 أُعيد اختبار إعداد TypeScript فقط على أحدث الإصدارات. التفاصيل بالإنجليزية: [المكتبة الكاملة](../README.md) · [تثبيت مترجم Rust](../stack/00-typescript-rust.md)
 
+خياران للبنية (متعدد المستأجرين أو مشروع واحد): [Multi-tenant SaaS](../architecture/multi-tenant.md) · [Single project](../architecture/single-project.md)
+
 </div>
