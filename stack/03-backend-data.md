@@ -34,7 +34,16 @@
 
 ### Prisma 8 is a rewrite
 
-It is not a routine upgrade from 7. The schema becomes `contract.prisma`, `generate` becomes `prisma contract emit`, and the client comes from `@prisma/orm-postgres`. `@prisma/client` stops at 7.10.1. Read the [official guide](https://www.prisma.io/docs/orm/coming-from-prisma-orm-7) before starting. The source platform still runs Prisma 7 with `@prisma/adapter-pg`; I have not tested Prisma 8.
+It is not a routine upgrade from 7. The schema becomes `contract.prisma`, `generate` becomes `prisma contract emit`, and the client comes from `@prisma/orm-postgres`. `@prisma/client` stops at 7.10.1. Read the [official guide](https://www.prisma.io/docs/orm/coming-from-prisma-orm-7) before starting. The source platform moved from 7 to 8 and runs it in production.
+
+Things that bit us on PostgreSQL:
+
+- `updateFirst` and `deleteFirst` select the row first and then write. Use `updateAndCount` or `deleteAndCount` for conditional writes such as stock counters.
+- `updateFirst` returns `null` when nothing matches; Prisma 7 threw `P2025`.
+- There are no `P` error codes. Check the PostgreSQL code in `sqlState` (`23505` for a unique violation).
+- There is no `omit`. Hide sensitive columns in the contract instead.
+- Transactions have no default timeout.
+- Adopting an existing database: verify the schema strictly, then sign it (`prisma db sign`).
 
 ## Security
 

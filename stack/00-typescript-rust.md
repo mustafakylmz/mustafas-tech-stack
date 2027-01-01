@@ -68,7 +68,7 @@ Next.js 15 could not read `paths` mappings with TypeScript 7. Next.js 16 removed
 
 On an empty project with Node 26.15.1 and pnpm 12.31.0: `tsc` build, `next build` (Turbopack) with a `paths` alias, and ESLint 10. pnpm warns about two peer dependencies (`eslint`, `typescript`); the build and lint still pass.
 
-On the source platform (Node 22, TypeScript 5.9 as the baseline):
+On the source platform, measured before the upgrade (Node 22, TypeScript 5.9 as the baseline):
 
 - 655 server and package output files were **byte-for-byte identical** to TypeScript 5.9 output.
 - All 3,700 tests and the smoke test passed.

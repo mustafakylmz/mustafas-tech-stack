@@ -34,7 +34,16 @@
 
 ### Prisma 8 baştan yazıldı
 
-7'den sıradan bir yükseltme değil. Şema `contract.prisma` olur, `generate` yerine `prisma contract emit` gelir, istemci `@prisma/orm-postgres` paketinden alınır. `@prisma/client` 7.10.1'de kalıyor. Başlamadan önce [resmi rehberi](https://www.prisma.io/docs/orm/coming-from-prisma-orm-7) oku. Kaynak platform hâlâ Prisma 7 ve `@prisma/adapter-pg` kullanıyor; Prisma 8'i denemedim.
+7'den sıradan bir yükseltme değil. Şema `contract.prisma` olur, `generate` yerine `prisma contract emit` gelir, istemci `@prisma/orm-postgres` paketinden alınır. `@prisma/client` 7.10.1'de kalıyor. Başlamadan önce [resmi rehberi](https://www.prisma.io/docs/orm/coming-from-prisma-orm-7) oku. Kaynak platform 7'den 8'e geçti ve canlıda 8 ile çalışıyor.
+
+PostgreSQL üzerinde karşılaştığımız tuzaklar:
+
+- `updateFirst` ve `deleteFirst` satırı önce seçer, sonra yazar. Stok sayacı gibi koşullu yazmalarda `updateAndCount` ya da `deleteAndCount` kullan.
+- `updateFirst` kayıt yoksa `null` döner; Prisma 7 `P2025` atıyordu.
+- `P` hata kodları yoktur. PostgreSQL koduna `sqlState` alanından bak (tekil alan çakışması `23505`).
+- `omit` yoktur. Gizli kolonları sözleşmede sakla.
+- İşlemlerin varsayılan süre sınırı yoktur.
+- Var olan veritabanını devralırken şemayı sıkı doğrula, sonra imzala (`prisma db sign`).
 
 ## Güvenlik
 

@@ -71,6 +71,7 @@ Yeni projelerde resmi `typescript` paketi yerine [tsc-rs](https://github.com/pin
 Sürümler **31 Aralık 2026** itibarıyla en son sürümlerdir.
 
 - **Son sürümlerle yeniden denenen:** TypeScript kurulumu (Node 26.15.1, pnpm 12.31.0, tsc-rs, Next.js 16, ESLint 10), boş bir projede.
-- **Yeniden denenmeyen:** geri kalan her şey. Kaynak platform biraz daha eski sürümlerle çalışıyor (Node 22, pnpm 9, PostgreSQL 16, Redis 7, Prisma 7).
+- **Kaynak platformda canlıda olan (1 Ocak 2027'den beri):** Node 26, pnpm 12, PostgreSQL 19, Redis 8 ve Prisma 8.
+- **Tek tek denetlenmeyen:** diğer kayıtların tam yama sürümü.
 
 Yeni kayıt için [TEMPLATE.md](../TEMPLATE.md) biçimini kullan.

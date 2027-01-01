@@ -71,6 +71,7 @@ First pick an option above; it decides the folder layout and data model.
 Versions are the latest releases as of **31 December 2026**.
 
 - **Re-tested on the latest versions:** the TypeScript setup (Node 26.15.1, pnpm 12.31.0, tsc-rs, Next.js 16, ESLint 10) on an empty project.
-- **Not re-tested:** everything else. The source platform runs slightly older releases (Node 22, pnpm 9, PostgreSQL 16, Redis 7, Prisma 7).
+- **In production on the source platform (since 1 January 2027):** Node 26, pnpm 12, PostgreSQL 19, Redis 8 and Prisma 8.
+- **Not checked one by one:** the exact patch version of every other entry.
 
 Add new entries with [TEMPLATE.md](TEMPLATE.md).

@@ -68,7 +68,7 @@ Next.js 15, TypeScript 7 ile `paths` eşlemelerini okuyamıyordu. Next.js 16 `ne
 
 Node 26.15.1 ve pnpm 12.31.0 ile boş bir projede: `tsc` derlemesi, `paths` takma adıyla `next build` (Turbopack) ve ESLint 10. pnpm iki peer bağımlılık uyarısı veriyor (`eslint`, `typescript`); derleme ve lint yine geçiyor.
 
-Kaynak platformda (Node 22, karşılaştırma TypeScript 5.9):
+Kaynak platformda, yükseltmeden önce ölçüldü (Node 22, karşılaştırma TypeScript 5.9):
 
 - 655 sunucu ve paket çıktı dosyası TypeScript 5.9 çıktısıyla **bayt bayt aynıydı**.
 - 3.700 testin tamamı ve duman testi geçti.
